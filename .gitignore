@@ -1,0 +1,7 @@
+.env
+secrets.h
+__pycache__/
+*.pyc
+.venv/
+build/
+.vscode/
