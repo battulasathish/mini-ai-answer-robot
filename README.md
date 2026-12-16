@@ -38,3 +38,28 @@ Copy `secrets.example.h` to `secrets.h` and fill in your values. `secrets.h` is 
 - Mobile app
 - Offline speech recognition
 - Motors and navigation
+
+## Repository Layout
+```
+firmware/ai_robot_esp32/   ESP32 sketch (Arduino IDE)
+server/                    Python helper: speech-to-text, AI answer, text-to-speech
+secrets.example.h          copy to firmware/ai_robot_esp32/secrets.h
+```
+
+## How It Works
+Hold the button → ESP32 records 4 s → server converts speech to text → offline commands (hello, your name, help, thank you) are answered locally, anything else goes to the AI → the answer appears on the OLED and is spoken through the speaker.
+
+## Wiring
+| Component | ESP32 pin |
+|---|---|
+| MAX9814 OUT | GPIO34 |
+| Push button | GPIO4 to GND |
+| OLED SDA / SCL | GPIO21 / GPIO22 |
+| Speaker amplifier input | GPIO25 (DAC) |
+
+## How to Run
+1. On a PC: `cd server && pip install -r requirements.txt`, install ffmpeg, set `ANTHROPIC_API_KEY`, then `python server.py`.
+2. Copy `secrets.example.h` to `firmware/ai_robot_esp32/secrets.h`; set Wi-Fi and the PC's IP address.
+3. Arduino IDE: install the ESP32 board package plus Adafruit SSD1306, Adafruit GFX and ArduinoJson. Upload the sketch.
+
+Spoken answers are played through the ESP32's built-in DAC, so audio is basic quality. The DFPlayer Mini is not used because it only plays prerecorded files.

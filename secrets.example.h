@@ -1,3 +1,4 @@
+// Copy to firmware/ai_robot_esp32/secrets.h and fill in. secrets.h is git-ignored.
 #define WIFI_SSID     "your-wifi-name"
 #define WIFI_PASSWORD "your-wifi-password"
-#define AI_API_KEY    "your-api-key"
+#define SERVER_URL    "http://192.168.1.50:5000"  // PC running server/server.py
